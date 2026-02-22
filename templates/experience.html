@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  .exp-card {
+    background: linear-gradient(145deg, #020617, #0f172a);
+    border: 1px solid #1f2933;
+    border-radius: 18px;
+    padding: 28px;
+    color: #e5e7eb;
+    transition: 0.25s ease;
+  }
+
+  .exp-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 34px rgba(99,102,241,0.22);
+    border-color: #4f46e5;
+  }
+
+  .org-title {
+    color: #c7d2fe;
+    font-weight: 800;
+  }
+
+  .role-text {
+    color: #93c5fd;
+  }
+
+  .section-label {
+    color: #a5b4fc;
+    font-weight: 700;
+    margin-top: 16px;
+  }
+
+  .tag {
+    background: #020617;
+    border: 1px solid #312e81;
+    color: #c7d2fe;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    margin: 4px 6px 0 0;
+    display: inline-block;
+  }
+</style>
+
+<div class="container">
+
+  <h2 class="fw-bold text-light mb-4">Internship & Project Experience</h2>
+
+  <!-- STMicroelectronics -->
+  <div class="exp-card mb-4">
+    <h4 class="org-title">STMicroelectronics – Software Automation Intern</h4>
+    <p class="role-text">Greater Noida | Aug 2025 – Present</p>
+
+    <div class="section-label">Project 1: PDK 3D Callback Comparison Automation (Cadence Virtuoso / ARTE)</div>
+    <p>
+      <strong>Business Problem:</strong> Callback functions across PDK versions were compared manually during validation.
+      This process was extremely time-consuming (~3 days per validation cycle), error-prone, and did not scale as PDKs grew.
+    </p>
+    <p>
+      <strong>Business Requirement:</strong> Build a reliable, repeatable automation system to extract and compare redefined
+      callback functions across Top and Bottom PDKs and generate structured reports for engineers.
+    </p>
+    <p>
+      <strong>High-Level Architecture:</strong><br>
+      Top & Bottom PDKs → Python Automation Engine → Callback Extraction & Comparison → CSV Storage →
+      XML + HTML Visualization (deployed on internal ARTE tool)
+    </p>
+    <p>
+      <strong>Implementation:</strong> Automated Virtuoso environment setup on Unix, extracted redefined callback functions
+      from both PDKs, implemented function comparison logic (same / different / error), stored results in CSV,
+      and built an XML + HTML frontend with color-coded status and clickable debugging views.
+    </p>
+    <p>
+      <strong>Impact:</strong> Reduced callback validation time from ~3 days to a few hours, eliminated manual errors,
+      enabled scalable and repeatable validation, and improved workflow efficiency by <strong>97%+</strong>.
+      First engineer at ST Noida to deploy automation over ARTE.
+    </p>
+    <div>
+      <span class="tag">Python</span>
+      <span class="tag">Unix/Linux</span>
+      <span class="tag">Cadence Virtuoso</span>
+      <span class="tag">PDK Workflows</span>
+      <span class="tag">XML</span>
+      <span class="tag">HTML</span>
+      <span class="tag">CSV</span>
+      <span class="tag">Automation Design</span>
+    </div>
+
+    <div class="section-label mt-4">Project 2: Internal Knowledge Chatbot (LLM + RAG + Knowledge Graph)</div>
+    <p>
+      <strong>Business Problem:</strong> Engineers spent significant time searching scattered documentation and repeatedly
+      asking senior team members for configuration and workflow guidance.
+    </p>
+    <p>
+      <strong>Business Requirement:</strong> Build a secure, on-premise, context-aware chatbot grounded in internal
+      documentation with zero data leakage.
+    </p>
+    <p>
+      <strong>High-Level Architecture:</strong><br>
+      User Query → RAG Pipeline → Knowledge Graph (Neo4j) → Context Injection → Local LLM (Ollama) → Answer
+    </p>
+    <p>
+      <strong>Implementation:</strong> Built a local LLM chatbot using Ollama, upgraded to RAG for grounded answers,
+      and integrated Neo4j knowledge graphs to model P-Cell configurations, dependencies, and relationships.
+    </p>
+    <p>
+      <strong>Impact:</strong> Improved knowledge accessibility, reduced onboarding time for new engineers,
+      minimized dependency on senior team members, and enabled context-aware reasoning for P-Cell workflows.
+    </p>
+    <div>
+      <span class="tag">Python</span>
+      <span class="tag">Ollama</span>
+      <span class="tag">RAG</span>
+      <span class="tag">Neo4j</span>
+      <span class="tag">LLMs</span>
+      <span class="tag">Knowledge Graphs</span>
+    </div>
+
+    <div class="section-label mt-4">Project 3: Online Assessment Portal (Internal Recruitment Platform)</div>
+    <p>
+      <strong>Business Problem:</strong> Campus recruitment relied on pen-and-paper tests with manual evaluation,
+      leading to slow result generation and operational overhead.
+    </p>
+    <p>
+      <strong>Business Requirement:</strong> Build an internal online assessment system to conduct tests digitally,
+      automate evaluation, and securely store candidate results.
+    </p>
+    <p>
+      <strong>High-Level Architecture:</strong><br>
+      HTML/CSS Frontend → Flask Backend → SQLite Database
+    </p>
+    <p>
+      <strong>Implementation:</strong> Built role-based workflows (Admin / Candidate), implemented authentication,
+      test session management, timer control, auto-evaluation, and result storage.
+    </p>
+    <p>
+      <strong>Impact:</strong> Eliminated manual evaluation, standardized assessments, reduced logistics overhead,
+      and enabled faster recruitment cycles.
+    </p>
+    <div>
+      <span class="tag">Python</span>
+      <span class="tag">Flask</span>
+      <span class="tag">SQLite</span>
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">Web Systems</span>
+    </div>
+  </div>
+
+  <!-- NTPC -->
+  <div class="exp-card mb-4">
+    <h4 class="org-title">NTPC Limited – Summer IT Intern</h4>
+    <p class="role-text">Noida | Jun 2025 – Jul 2025</p>
+    <p>
+      <strong>Business Problem:</strong> Traditional SCADA alarms were reactive and did not provide early warnings for
+      equipment degradation.
+    </p>
+    <p>
+      <strong>Business Requirement:</strong> Build a software-driven health monitoring prototype for near real-time data
+      ingestion, anomaly detection, and visualization of KPIs.
+    </p>
+    <p>
+      <strong>High-Level Architecture:</strong><br>
+      Sensor Simulator → FastAPI Backend → SQLite Time-Series Storage → React Dashboard
+    </p>
+    <p>
+      <strong>Implementation:</strong> Built REST APIs for telemetry ingestion, implemented a Python-based sensor simulator,
+      applied rule-based and statistical anomaly detection, and integrated a React dashboard for real-time visualization.
+    </p>
+    <p>
+      <strong>Impact:</strong> Demonstrated proactive, condition-based monitoring and improved operational visibility for
+      critical plant equipment.
+    </p>
+    <div>
+      <span class="tag">Python</span>
+      <span class="tag">FastAPI</span>
+      <span class="tag">REST APIs</span>
+      <span class="tag">SQLite</span>
+      <span class="tag">React</span>
+      <span class="tag">Time-Series Data</span>
+    </div>
+  </div>
+
+  <!-- Uflex -->
+  <div class="exp-card mb-5">
+    <h4 class="org-title">Uflex Limited – Summer IT Intern</h4>
+    <p class="role-text">Noida | Summer 2024</p>
+    <p>
+      <strong>Business Problem:</strong> Customer queries and inventory tracking were handled manually, causing
+      delays and increased workload on support teams.
+    </p>
+    <p>
+      <strong>Business Requirement:</strong> Build a departmental website, inventory management system, and a lightweight
+      chatbot for customer queries.
+    </p>
+    <p>
+      <strong>High-Level Architecture:</strong><br>
+      Website (HTML/CSS/JS) → Flask Backend → SQLite/MySQL Database → Rule-Based Chatbot
+    </p>
+    <p>
+      <strong>Implementation:</strong> Developed customer-facing portal, built inventory management module, and
+      integrated a rule-based chatbot for FAQs and inventory queries.
+    </p>
+    <p>
+      <strong>Impact:</strong> Reduced repetitive customer queries by 60–70%, improved response time,
+      and enhanced customer engagement.
+    </p>
+    <div>
+      <span class="tag">Python</span>
+      <span class="tag">Flask</span>
+      <span class="tag">SQLite</span>
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">Chatbot</span>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

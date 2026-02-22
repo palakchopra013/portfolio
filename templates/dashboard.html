@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  .hero {
+    background: radial-gradient(circle at top left, #1e1b4b 0%, #020617 60%);
+    border-radius: 22px;
+    padding: 40px;
+    color: #e5e7eb;
+    border: 1px solid #1f2933;
+  }
+
+  .hero h1 {
+    color: #c7d2fe;
+    font-weight: 800;
+  }
+
+  .hero-sub {
+    color: #a5b4fc;
+    max-width: 900px;
+  }
+
+  .area-card {
+    background: linear-gradient(145deg, #0f172a, #111827);
+    border: 1px solid #1f2933;
+    border-radius: 18px;
+    padding: 24px;
+    color: #e5e7eb;
+    transition: 0.25s ease;
+    height: 100%;
+  }
+
+  .area-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(99,102,241,0.25);
+    border-color: #4f46e5;
+  }
+
+  .area-title {
+    color: #93c5fd;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .interest-badge {
+    background: #020617;
+    border: 1px solid #312e81;
+    color: #c7d2fe;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    margin: 4px;
+    display: inline-block;
+  }
+
+  .kpi-tile {
+    background: #020617;
+    border: 1px solid #1f2933;
+    border-radius: 16px;
+    padding: 22px;
+    transition: 0.25s ease;
+    color: #e5e7eb;
+  }
+
+  .kpi-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 26px rgba(99,102,241,0.25);
+    border-color: #4f46e5;
+  }
+
+  .kpi-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: #c7d2fe;
+  }
+
+  .cta-box {
+    background: linear-gradient(135deg, #020617, #0f172a);
+    border: 1px solid #312e81;
+    border-radius: 18px;
+    padding: 28px;
+    color: #e5e7eb;
+  }
+
+  .cta-box a {
+    color: #c7d2fe;
+    text-decoration: none;
+    border: 1px solid #312e81;
+    padding: 10px 18px;
+    border-radius: 10px;
+    transition: 0.2s ease;
+  }
+
+  .cta-box a:hover {
+    background: #1e1b4b;
+  }
+</style>
+
+<div class="container">
+
+  <!-- Hero / Intro -->
+  <div class="hero mb-5">
+    <h1>{{ profile.name }}</h1>
+    <p class="lead mb-2">
+      AI Engineer & Automation Specialist
+    </p>
+    <p class="hero-sub">
+      I build production-grade automation systems and AI-powered platforms that improve engineering productivity,
+      reduce manual effort, and bring intelligence into real-world workflows. My work spans semiconductor design
+      automation, internal knowledge systems, recruitment intelligence platforms, and industrial data pipelines.
+      I enjoy solving problems at the intersection of software engineering, data, and applied AI.
+    </p>
+
+    <div class="mt-3">
+      <a href="{{ profile.github }}" target="_blank">GitHub</a>
+      <a href="{{ profile.linkedin }}" target="_blank" class="ms-2">LinkedIn</a>
+      <a href="{{ profile.leetcode }}" target="_blank" class="ms-2">LeetCode</a>
+    </div>
+  </div>
+
+  <!-- Impact KPIs -->
+  <div class="row g-3 mb-5">
+    <div class="col-md-3">
+      <div class="kpi-tile">
+        <div class="kpi-value">97%+</div>
+        <div>Workflow efficiency improvement (STMicroelectronics)</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="kpi-tile">
+        <div class="kpi-value">5+</div>
+        <div>Production-grade systems built</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="kpi-tile">
+        <div class="kpi-value">AI</div>
+        <div>RAG, Knowledge Graphs, NLP, Matching Engines</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="kpi-tile">
+        <div class="kpi-value">Automation</div>
+        <div>Design tool automation, workflow optimization, pipelines</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Expertise Areas -->
+  <h3 class="fw-bold text-light mb-3">Core Expertise</h3>
+  <div class="row g-3 mb-5">
+    <div class="col-md-3">
+      <div class="area-card">
+        <div class="area-title">AI & Applied Machine Learning</div>
+        <p>
+          NLP pipelines, embeddings-based similarity systems, RAG architectures,
+          knowledge graphs (Neo4j), and AI-powered decision systems.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="area-card">
+        <div class="area-title">Automation Engineering</div>
+        <p>
+          End-to-end workflow automation, tool integration, scripting for
+          large-scale engineering processes, and elimination of manual bottlenecks.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="area-card">
+        <div class="area-title">Backend & APIs</div>
+        <p>
+          Designing REST APIs using Flask and FastAPI, building modular services,
+          handling data pipelines, and integrating frontend systems.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="area-card">
+        <div class="area-title">Data & Systems</div>
+        <p>
+          Structured data pipelines, SQLite/MySQL/PostgreSQL, time-series data,
+          vector storage, and production-grade data processing flows.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interests -->
+  <h3 class="fw-bold text-light mb-3">Current Interests</h3>
+  <div class="mb-5">
+    <span class="interest-badge">AI for Developer Productivity</span>
+    <span class="interest-badge">Enterprise Automation Platforms</span>
+    <span class="interest-badge">Applied NLP Systems</span>
+    <span class="interest-badge">Knowledge Graphs in AI Systems</span>
+    <span class="interest-badge">Industrial Analytics & Predictive Maintenance</span>
+    <span class="interest-badge">FinTech & Risk Tech Platforms</span>
+  </div>
+
+  <!-- Value Proposition -->
+  <h3 class="fw-bold text-light mb-3">What I Bring to a Team</h3>
+  <div class="row g-3 mb-5">
+    <div class="col-md-4">
+      <div class="area-card">
+        <div class="area-title">Engineering Ownership</div>
+        <p>
+          I take projects from problem discovery to deployment, including
+          requirements, architecture, implementation, and productionization.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="area-card">
+        <div class="area-title">Business-Driven Thinking</div>
+        <p>
+          I focus on measurable impact — reducing time, cost, and errors — and
+          align technical decisions with business outcomes.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="area-card">
+        <div class="area-title">Scalable System Design</div>
+        <p>
+          I design systems that can evolve from small prototypes into scalable,
+          maintainable production services.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recruiter CTA -->
+  <div class="cta-box mb-5">
+    <h4 class="fw-bold text-light">Interested in Working Together?</h4>
+    <p>
+      I am open to full-time opportunities in AI engineering, backend engineering,
+      automation engineering, and applied ML roles. If you’re building systems
+      that solve real business problems using software and AI, I’d love to connect.
+    </p>
+    <a href="{{ url_for('contact') }}">View Experience & Contact →</a>
+  </div>
+
+</div>
+
+{% endblock %}

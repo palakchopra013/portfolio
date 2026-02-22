@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  .contact-card {
+    background: linear-gradient(145deg, #020617, #0f172a);
+    border: 1px solid #1f2933;
+    border-radius: 18px;
+    padding: 28px;
+    transition: 0.25s ease;
+    height: 100%;
+  }
+
+  .contact-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(99,102,241,0.25);
+    border-color: #4f46e5;
+  }
+
+  .contact-icon {
+    font-size: 2rem;
+    color: #818cf8;
+    margin-bottom: 12px;
+  }
+
+  .contact-title {
+    color: #c7d2fe;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .contact-text {
+    color: #9ca3af;
+    font-size: 0.95rem;
+  }
+
+  .contact-link {
+    color: #93c5fd;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .contact-link:hover {
+    color: #c7d2fe;
+    text-decoration: underline;
+  }
+
+  .cta-card {
+    background: radial-gradient(circle at top left, #1e1b4b, #020617);
+    border: 1px solid #312e81;
+    border-radius: 22px;
+    padding: 36px;
+    box-shadow: inset 0 0 0 1px rgba(99,102,241,0.25);
+  }
+
+  .cta-btn {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 24px;
+    color: #fff;
+    font-weight: 600;
+    transition: 0.2s ease;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 24px rgba(99,102,241,0.45);
+  }
+</style>
+
+<div class="container">
+
+  <div class="mb-5 text-center">
+    <h2 class="fw-bold text-light">Let’s Connect</h2>
+    <p class="text-secondary">
+      Open to roles in <span class="text-info">AI Engineering</span>, 
+      <span class="text-info">Automation</span>, 
+      and <span class="text-info">Backend Development</span>.
+    </p>
+  </div>
+
+  <div class="row g-4 mb-5">
+
+    <!-- Email -->
+    <div class="col-md-6 col-lg-3">
+      <div class="contact-card text-center">
+        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+        <div class="contact-title">Email</div>
+        <div class="contact-text">Best for formal communication</div>
+        <a class="contact-link" href="mailto:chopravanisha1@gmail.com">
+          chopravanisha1@gmail.com
+        </a>
+      </div>
+    </div>
+
+    <!-- LinkedIn -->
+    <div class="col-md-6 col-lg-3">
+      <div class="contact-card text-center">
+        <div class="contact-icon"><i class="fa-brands fa-linkedin"></i></div>
+        <div class="contact-title">LinkedIn</div>
+        <div class="contact-text">Professional network</div>
+        <a class="contact-link" href="{{ profile.linkedin }}" target="_blank">
+          View Profile →
+        </a>
+      </div>
+    </div>
+
+    <!-- GitHub -->
+    <div class="col-md-6 col-lg-3">
+      <div class="contact-card text-center">
+        <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
+        <div class="contact-title">GitHub</div>
+        <div class="contact-text">Code & projects</div>
+        <a class="contact-link" href="{{ profile.github }}" target="_blank">
+          View Repos →
+        </a>
+      </div>
+    </div>
+
+    <!-- LeetCode -->
+    <div class="col-md-6 col-lg-3">
+      <div class="contact-card text-center">
+        <div class="contact-icon"><i class="fa-solid fa-code"></i></div>
+        <div class="contact-title">LeetCode</div>
+        <div class="contact-text">DSA practice</div>
+        <a class="contact-link" href="{{ profile.leetcode }}" target="_blank">
+          View Profile →
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-card text-center">
+    <h4 class="fw-bold text-light mb-2">Open for Full-Time Roles & High-Impact Internships</h4>
+    <p class="text-secondary mb-4">
+      I enjoy building real-world AI systems, automation pipelines, and scalable backend platforms.  
+      If you’re hiring for impactful engineering roles, let’s talk.
+    </p>
+    <a href="mailto:chopravanisha1@gmail.com" class="cta-btn">
+      <i class="fa-solid fa-paper-plane me-2"></i> Email Me
+    </a>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  .project-card {
+    background: linear-gradient(145deg, #0f172a, #111827);
+    border: 1px solid #1f2933;
+    border-radius: 18px;
+    padding: 28px;
+    transition: 0.3s ease;
+    color: #e5e7eb;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 35px rgba(99,102,241,0.25);
+    border-color: #4f46e5;
+  }
+
+  .project-title {
+    color: #c7d2fe;
+    font-weight: 700;
+  }
+
+  .project-subtitle {
+    color: #a5b4fc;
+    font-size: 14px;
+  }
+
+  .section-title {
+    color: #93c5fd;
+    font-weight: 600;
+    margin-top: 18px;
+  }
+
+  .tech-badge {
+    background: #111827;
+    border: 1px solid #312e81;
+    color: #c7d2fe;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    margin: 4px;
+    display: inline-block;
+  }
+
+  .flow-box {
+    background: #020617;
+    border: 1px dashed #312e81;
+    border-radius: 12px;
+    padding: 16px;
+    font-family: monospace;
+    color: #c7d2fe;
+    font-size: 14px;
+  }
+</style>
+
+<div class="container">
+
+  <h2 class="fw-bold mb-4 text-light">Projects</h2>
+
+  <div class="project-card mb-5">
+
+    <h4 class="project-title">
+      ELORA SOLUTIONS – AI Powered Resume Intelligence & Candidate Screening Platform
+    </h4>
+    <p class="project-subtitle">
+      Freelance Project • Location: Delhi • Team Size: 3 • Role: Core Backend + AI Pipeline Engineer
+    </p>
+
+    <p class="mt-3">
+      At Elora Solutions, I worked on building an end-to-end AI-powered recruitment intelligence platform 
+      that automates resume screening and candidate shortlisting. Traditional recruitment workflows rely 
+      heavily on manual resume review, which is time-consuming, inconsistent, and often biased. The goal 
+      of this project was to design a scalable system that could parse resumes, understand candidate skills 
+      and experience using AI, and objectively score candidates against job descriptions to help recruiters 
+      shortlist faster and more fairly.
+    </p>
+
+    <div class="section-title">Business Problem</div>
+    <ul>
+      <li>Manual resume screening causes recruiter fatigue and slow hiring cycles.</li>
+      <li>Keyword-based filtering misses relevant candidates and introduces bias.</li>
+      <li>Shortlisting criteria is often inconsistent across recruiters.</li>
+      <li>High resume volumes make scaling recruitment difficult.</li>
+    </ul>
+
+    <div class="section-title">Business Requirements</div>
+    <ul>
+      <li>Automatically extract structured data from resumes (PDF/DOCX).</li>
+      <li>Understand skills and experience contextually (not keyword-only).</li>
+      <li>Match resumes against job descriptions.</li>
+      <li>Score and rank candidates objectively.</li>
+      <li>Provide recruiter-friendly dashboards.</li>
+      <li>Scalable and modular backend architecture.</li>
+    </ul>
+
+    <div class="section-title">High-Level Architecture</div>
+    <div class="flow-box">
+      Resume Upload<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+      Resume Parsing Engine<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+      AI / NLP Processing (Embeddings + Skill Extraction)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+      Candidate–Job Matching Engine<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+      Scoring & Ranking Service<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+      Recruiter Dashboard
+    </div>
+
+    <div class="section-title">Step-by-Step Implementation</div>
+    <ul>
+      <li><b>Resume Ingestion:</b> Validated and securely stored PDF/DOCX resumes with metadata.</li>
+      <li><b>Resume Parsing:</b> Extracted unstructured text and converted it into structured sections (skills, experience, education, projects).</li>
+      <li><b>Skill & Experience Understanding:</b> Applied NLP to normalize skills (e.g., “Python dev” → Python) and identify role relevance.</li>
+      <li><b>Job Description Processing:</b> Parsed JDs into structured representations and embeddings.</li>
+      <li><b>Matching Engine:</b> Computed similarity scores using embeddings and weighted relevance scoring.</li>
+      <li><b>Scoring & Ranking:</b> Generated ranked candidate lists with explainable scores and skill match percentages.</li>
+      <li><b>Recruiter Dashboard:</b> Enabled JD upload, candidate filtering, score thresholds, and profile drill-down.</li>
+    </ul>
+
+    <div class="section-title">Tech Stack</div>
+    <div>
+      <span class="tech-badge">Python</span>
+      <span class="tech-badge">Flask / FastAPI</span>
+      <span class="tech-badge">REST APIs</span>
+      <span class="tech-badge">NLP</span>
+      <span class="tech-badge">Embeddings</span>
+      <span class="tech-badge">Cosine Similarity</span>
+      <span class="tech-badge">Resume Parsing (PDF/DOCX)</span>
+      <span class="tech-badge">MySQL / PostgreSQL</span>
+      <span class="tech-badge">Vector Storage</span>
+      <span class="tech-badge">HTML</span>
+      <span class="tech-badge">CSS</span>
+      <span class="tech-badge">JavaScript</span>
+      <span class="tech-badge">Linux Deployment</span>
+    </div>
+
+    <div class="section-title">My Role</div>
+    <ul>
+      <li>Designed backend APIs and AI processing pipelines.</li>
+      <li>Implemented resume parsing and normalization logic.</li>
+      <li>Built the candidate–JD matching and scoring engine.</li>
+      <li>Collaborated with UI developer and system architect on integration.</li>
+    </ul>
+
+    <div class="section-title">Key Challenges & Solutions</div>
+    <ul>
+      <li><b>Resume format diversity:</b> Solved using robust text extraction and normalization pipelines.</li>
+      <li><b>Skill ambiguity:</b> Addressed using NLP-based skill mapping instead of keyword matching.</li>
+      <li><b>Fair scoring:</b> Implemented weighted similarity scoring instead of binary filters.</li>
+    </ul>
+
+    <div class="section-title">Business Impact</div>
+    <ul>
+      <li>Reduced manual screening effort for recruiters.</li>
+      <li>Improved consistency and fairness in shortlisting.</li>
+      <li>Accelerated hiring cycles through automation.</li>
+      <li>Provided explainable, data-driven candidate ranking.</li>
+    </ul>
+
+  </div>
+
+</div>
+
+{% endblock %}
